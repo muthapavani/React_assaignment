@@ -17,7 +17,7 @@ function BooksList() {
       const data = await res.json();
 
       if (data.docs.length === 0 && page === 1) {
-        setNoResults(searchTerm ? true : false);
+        setNoResults(!!searchTerm);
         setBooks([]);
         setHasMore(false);
       } else {
@@ -34,15 +34,13 @@ function BooksList() {
     setLoading(false);
   };
 
-  
   useEffect(() => {
     fetchBooks();
-   
   }, [page, searchTerm]);
 
   const handleSearch = (e) => {
     e.preventDefault();
-    setPage(1); 
+    setPage(1);
     fetchBooks();
   };
 
@@ -83,7 +81,6 @@ function BooksList() {
       )}
 
       {loading && <p className="loading">Loading...</p>}
-
       {noResults && <p className="not-found">Book not available.</p>}
     </div>
   );
